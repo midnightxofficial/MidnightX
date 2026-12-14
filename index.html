@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieLinkBD - Movie Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">MOVIE<span>BD</span></div>
+
+    <nav>
+      <a href="#">HOME</a>
+      <a href="#movies">MOVIES</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Discover Your Favorite Movies</h1>
+    <p>Explore Movies and Entertainment</p>
+
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search movie name..."
+    >
+
+    <select id="categoryFilter">
+      <option value="all">All Categories</option>
+      <option value="Action">Action</option>
+      <option value="Comedy">Comedy</option>
+      <option value="Drama">Drama</option>
+      <option value="Romance">Romance</option>
+      <option value="Horror">Horror</option>
+      <option value="Thriller">Thriller</option>
+    </select>
+  </section>
+
+  <main id="movies">
+    <h2>Latest Movies</h2>
+
+    <div id="movieGrid" class="movie-grid"></div>
+
+    <p id="noResults" hidden>No Movies Found</p>
+  </main>
+
+  <footer id="about">
+    <h2>MOVIELINKBD</h2>
+    <p>© 2026 MovieLinkBD</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>

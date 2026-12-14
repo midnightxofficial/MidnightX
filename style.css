@@ -1,0 +1,610 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #25282e;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #171a20;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+  color: #ff123b;
+}
+
+.logo span {
+  color: #00c4d6;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero {
+  background: #303641;
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.hero h1 {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #bbb;
+  margin-bottom: 25px;
+}
+
+#searchInput {
+  width: 95%;
+  max-width: 600px;
+  padding: 16px;
+  border: 2px solid #00c4d6;
+  border-radius: 8px;
+  background: #1c2633;
+  color: white;
+  font-size: 16px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 15px;
+}
+
+main h2 {
+  margin-bottom: 22px;
+  color: #00c4d6;
+  font-size: 25px;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.movie-card {
+  background: #343943;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #0005;
+}
+
+.movie-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.movie-info {
+  padding: 12px;
+}
+
+.movie-info h3 {
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+
+.movie-info p {
+  color: #bbb;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.badges span {
+  background: #087e45;
+  color: white;
+  padding: 5px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.badges span:last-child {
+  background: #164d91;
+}
+
+.details-btn {
+  width: 100%;
+  background: #00b8ca;
+  color: white;
+  border: none;
+  padding: 11px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+footer {
+  background: #171a20;
+  text-align: center;
+  padding: 30px;
+  color: #aaa;
+}
+
+@media (max-width: 600px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .movie-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .hero h1 {
+    font-size: 22px;
+  }
+
+  .movie-info {
+    padding: 9px;
+  }
+
+  .movie-info h3 {
+    font-size: 14px;
+  }
+}
+
+/* MOVIE DETAILS PAGE */
+
+.details-page {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.back-btn {
+  display: inline-block;
+  color: #00c5d4;
+  text-decoration: none;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.details-card {
+  display: flex;
+  gap: 25px;
+  background: #303944;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #0005;
+}
+
+.details-card img {
+  width: 280px;
+  max-width: 40%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.details-info {
+  flex: 1;
+  color: #fff;
+}
+
+.details-info h1 {
+  color: #00c5d4;
+  font-size: 28px;
+  margin-top: 5px;
+}
+
+.details-info p {
+  color: #c5cbd3;
+  line-height: 1.7;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.watch-btn,
+.download-btn {
+  display: inline-block;
+  padding: 13px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  background: #00baca;
+}
+
+.download-btn {
+  background: #168b50;
+}
+
+@media (max-width: 600px) {
+  .details-card {
+    flex-direction: column;
+  }
+
+  .details-card img {
+    width: 100%;
+    max-width: 100%;
+    max-height: 450px;
+  }
+
+  .details-info h1 {
+    font-size: 23px;
+  }
+}
+/* Admin Dashboard Fix */
+
+.admin-page {
+  max-width: 700px;
+  width: 92%;
+  margin: 30px auto;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+.admin-card {
+  width: 100%;
+  padding: 22px;
+  margin: 20px 0;
+  background: #ffffff;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.admin-card h2 {
+  margin-bottom: 20px;
+}
+
+.admin-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.admin-card label {
+  display: block;
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.admin-card input,
+.admin-card textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+.admin-card textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.admin-card button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 7px;
+  background: #e50914;
+  color: white;
+  font-weight: bold;
+}
+
+#dashboard {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#dashboard h1 {
+  margin-bottom: 15px;
+}
+
+.admin-movie-item {
+  padding: 15px;
+  margin: 12px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .admin-page {
+    width: 96%;
+    padding: 8px;
+  }
+
+  .admin-card {
+    padding: 16px;
+  }
+}
+
+/* ===== MOVIELINKBD ADMIN PANEL ===== */
+
+.admin-page {
+  width: 92%;
+  max-width: 750px;
+  margin: 35px auto;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.admin-page h1 {
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.admin-page > p {
+  color: #cccccc;
+  margin-bottom: 20px;
+}
+
+.admin-card {
+  background: #ffffff;
+  color: #222222;
+  width: 100%;
+  padding: 25px;
+  margin: 22px 0;
+  border-radius: 14px;
+  box-sizing: border-box;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.admin-card h2 {
+  margin-bottom: 8px;
+  color: #161616;
+}
+
+.admin-card p {
+  color: #666666;
+  margin-bottom: 18px;
+}
+
+.admin-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+}
+
+.admin-card label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.admin-card input,
+.admin-card textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #222222;
+  outline: none;
+}
+
+.admin-card input:focus,
+.admin-card textarea:focus {
+  border-color: #e50914;
+}
+
+.admin-card textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.admin-card small {
+  color: #777777;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.admin-card button,
+#logoutBtn {
+  width: 100%;
+  padding: 13px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #e50914;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.admin-card button:hover,
+#logoutBtn:hover {
+  background: #bd000a;
+}
+
+#dashboard {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#adminMovieList {
+  width: 100%;
+}
+
+.admin-movie-item {
+  padding: 16px;
+  margin: 12px 0;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.admin-movie-item h3 {
+  color: #222222;
+  margin-bottom: 8px;
+}
+
+.admin-movie-item p {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .admin-page {
+    width: 96%;
+    padding: 5px;
+  }
+
+  .admin-card {
+    padding: 17px;
+  }
+}
+
+/* ===== MOVIELINKBD HOMEPAGE UPGRADE ===== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #10141f;
+  color: #ffffff;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 18px;
+  background: linear-gradient(135deg, #171a30, #25204a, #111827);
+}
+
+.hero h1 {
+  font-size: clamp(27px, 6vw, 42px);
+  margin-bottom: 14px;
+  color: #ffffff;
+}
+
+.hero p {
+  color: #c5c8d5;
+  margin-bottom: 24px;
+}
+
+#searchInput {
+  width: min(90%, 520px);
+  padding: 15px 18px;
+  border: 1px solid #454b61;
+  border-radius: 30px;
+  background: #202638;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+#searchInput:focus {
+  border-color: #00c4d6;
+  box-shadow: 0 0 12px rgba(0,196,214,0.25);
+}
+
+main {
+  padding: 30px 5%;
+}
+
+main h2 {
+  font-size: 25px;
+  margin-bottom: 22px;
+  border-left: 4px solid #ff123b;
+  padding-left: 12px;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 20px;
+}
+
+.movie-card {
+  background: #1c2333;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #30394d;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+}
+
+.movie-card img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+footer {
+  background: #171a20;
+  text-align: center;
+  padding: 28px 15px;
+  color: #aeb5c5;
+  margin-top: 35px;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 45px 12px;
+  }
+
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  main {
+    padding: 25px 14px;
+  }
+}
