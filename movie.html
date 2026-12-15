@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -50,95 +49,6 @@
 
     .details-info h3 {
       margin-top: 25px;
-    }
-
-    .action-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-top: 25px;
-    }
-
-    .action-buttons a {
-      display: inline-block;
-      padding: 13px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-      text-align: center;
-    }
-
-    @media (max-width: 650px) {
-      .details-card {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      #detailPoster {
-        width: 220px;
-      }
-
-      .details-info {
-        width: 100%;
-      }
-
-      .details-info h1 {
-        font-size: 25px;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <header>
-    <div class="logo">MOVIE<span>HUB</span></div>
-    <nav>
-      <a href="index.html">HOME</a>
-      <a href="index.html#movies">MOVIES</a>
-    </nav>
-  </header>
-
-  <main class="details-page">
-
-    <a href="index.html" class="back-btn">← Back to Home</a>
-
-    <div class="details-card">
-
-      <img
-        id="detailPoster"
-        src="https://placehold.co/400x600/26344d/ffffff?text=Movie+Poster"
-        alt="Movie Poster"
-      >
-
-      <div class="details-info">
-
-        <h1 id="detailTitle">Movie Name</h1>
-
-        <p id="detailYear">Release Year</p>
-
-        <div id="detailBadges" class="badges"></div>
-
-        <h3>Movie Description</h3>
-
-        <p id="detailDescription">
-          Movie description will appear here.
-        </p>
-
-        <div class="action-buttons">
-
-          <a id="watchButton" href="#" class="watch-btn">
-            WATCH ONLINE
-          </a>
-
-          <a id="downloadButton" href="#" class="download-btn">
-            DOWNLOAD
-          </a>
-
-        </div>
-
-      </div>
-    </div>
   </main>
 
   <footer>
