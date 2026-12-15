@@ -1,17 +1,18 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MovieLinkBD Admin</title>
+  <title>MovieHub Admin</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <header>
-  <div class="logo">MOVIE<span>LINKBD</span> ADMIN</div>
+  <div class="logo">MOVIE<span>HUB</span> ADMIN</div>
   <nav>
     <a href="index.html">VIEW WEBSITE</a>
   </nav>
@@ -38,14 +39,12 @@
     <p id="loginMessage"></p>
   </section>
 
-
   <section id="dashboard" hidden>
 
     <h1>Admin Dashboard</h1>
-    <p>Manage your MovieLinkBD website.</p>
+    <p>Manage your MovieHub website.</p>
 
     <button type="button" id="logoutBtn">LOGOUT</button>
-
 
     <div class="admin-card">
 
@@ -58,26 +57,21 @@
         <input type="text" id="movieTitle"
           placeholder="Example: Avengers Endgame" required>
 
-
         <label for="movieYear">Release Year</label>
         <input type="number" id="movieYear"
           placeholder="Example: 2024" required>
-
 
         <label for="movieLanguage">Language</label>
         <input type="text" id="movieLanguage"
           placeholder="Example: Hindi, English" required>
 
-
         <label for="movieQuality">Quality</label>
         <input type="text" id="movieQuality"
           placeholder="Example: 1080p, 4K" required>
 
-
         <label for="movieCategory">Category</label>
         <input type="text" id="movieCategory"
           placeholder="Example: Action, Comedy" required>
-
 
         <label for="moviePosterFile">Choose Poster from Gallery</label>
         <input type="file" id="moviePosterFile"
@@ -85,13 +79,11 @@
 
         <small>Select a poster image from your phone.</small>
 
-
         <label for="moviePoster">Or Poster Image URL</label>
         <input type="url" id="moviePoster"
           placeholder="Paste poster image URL">
 
         <small>Paste a direct image link if you don't select a file.</small>
-
 
         <div id="posterPreviewBox" hidden>
           <p>Poster Preview</p>
@@ -100,28 +92,23 @@
             style="width:160px;max-height:230px;object-fit:cover;border-radius:10px;">
         </div>
 
-
         <label for="movieDescription">Movie Description</label>
         <textarea id="movieDescription"
           placeholder="Write a short movie description..."></textarea>
-
 
         <label for="movieWatch">Watch Online Link</label>
         <input type="url" id="movieWatch"
           placeholder="Paste authorized watch link">
 
-
         <label for="movieDownload">Download Link</label>
         <input type="url" id="movieDownload"
           placeholder="Paste authorized download link">
-
 
         <button type="submit">ADD MOVIE</button>
 
       </form>
 
     </div>
-
 
     <div class="admin-card">
       <h2>Manage Movies</h2>
