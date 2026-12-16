@@ -1,136 +1,215 @@
 
-const demoMovies = [
-  {
-    id: 1,
-    title: "Avengers Endgame",
-    year: 2019,
-    language: "Hindi-English",
-    quality: "4K",
-    category: "Action",
-    poster: "https://placehold.co/400x600/26344d/ffffff?text=AVENGERS"
-  },
-  {
-    id: 2,
-    title: "Jawan",
-    year: 2023,
-    language: "Hindi",
-    quality: "1080p",
-    category: "Action",
-    poster: "https://placehold.co/400x600/422a30/ffffff?text=JAWAN"
-  },
-  {
-    id: 3,
-    title: "3 Idiots",
-    year: 2009,
-    language: "Hindi",
-    quality: "720p",
-    category: "Comedy",
-    poster: "https://placehold.co/400x600/315044/ffffff?text=3+IDIOTS"
-  },
-  {
-    id: 4,
-    title: "Interstellar",
-    year: 2014,
-    language: "English",
-    quality: "4K",
-    category: "Drama",
-    poster: "https://placehold.co/400x600/252d45/ffffff?text=INTERSTELLAR"
-  }
-];
+
+import { db } from "./firebase.js";
+import {
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const movieGrid = document.getElementById("movieGrid");
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
 const noResults = document.getElementById("noResults");
 
-let movies = [];
+let allMovies = [];
 
-function showMovies(list) {
-  movieGrid.innerHTML = "";
-  noResults.hidden = list.length > 0;
+const demoMovies = [
+  {
+    id: "demo-avengers",
+    title: "Avengers Endgame",
+    year: "2019",
+    category: "Action",
+    language: "English",
+    quality: "HD",
+    poster: "https://placehold.co/400x600/26344d/ffffff?text=AVENGERS",
+    description: "The Avengers assemble for their final battle."
+  },
+  {
+    id: "demo-jawan",
+    title: "Jawan",
+    year: "2023",
+    category: "Action",
+    language: "Hindi",
+    quality: "HD",
+    poster: "https://placehold.co/400x600/422a30/ffffff?text=JAWAN",
+    description: "An action thriller film."
+  },
+  {
+    id: "demo-3idiots",
+    title: "3 Idiots",
+    year: "2009",
+    category: "Comedy",
+    language: "Hindi",
+    quality: "HD",
+    poster: "https://placehold.co/400x600/315044/ffffff?text=3+IDIOTS",
+    description: "A comedy-drama about friendship and education."
+  },
+  {
+    id: "demo-interstellar",
+    title: "Interstellar",
+    year: "2014",
+    category: "Sci-Fi",
+    language: "English",
+    quality: "HD",
+    poster: "https://placehold.co/400x600/252d45/ffffff?text=INTERSTELLAR",
+    description: "A journey beyond the stars."
+  }
+];
 
-  list.forEach(movie => {
-    const card = document.createElement("div");
-    card.className = "movie-card";
-
-    const img = document.createElement("img");
-    img.src = movie.poster || "";
-    img.alt = movie.title || "Movie Poster";
-
-    const info = document.createElement("div");
-    info.className = "movie-info";
-
-    const title = document.createElement("h3");
-    title.textContent = movie.title || "Untitled";
-
-    const details = document.createElement("p");
-    details.textContent =
-      (movie.year || "") + " | " + (movie.category || "");
-
-    const badges = document.createElement("div");
-    badges.className = "badges";
-
-    const language = document.createElement("span");
-    language.textContent = movie.language || "";
-
-    const quality = document.createElement("span");
-    quality.textContent = movie.quality || "";
-
-    const button = document.createElement("button");
-    button.className = "details-btn";
-    button.textContent = "View Details";
-
-    button.onclick = () => {
-      window.location.href =
-        "movie.html?id=" + encodeURIComponent(movie.id);
-    };
-
-    badges.append(language, quality);
-    info.append(title, details, badges, button);
-    card.append(img, info);
-    movieGrid.appendChild(card);
-  });
+function cleanText(value) {
+  return String(value ?? "").trim();
 }
 
-// ===== CATEGORY OPTIONS =====
-function updateCategories() {
-  const selectedCategory = categoryFilter.value;
+function makePosterFallback(title) {
+  const fallback = document.createElement("div");
+  fallback.className = "poster-fallback";
+  fallback.textContent = cleanText(title) || "MOVIEHUB";
+  return fallback;
+}
+
+function createMovieCard(movie) {
+  const card = document.createElement("article");
+  card.className = "movie-card";
+
+  const poster = cleanText(movie.poster);
+  const title = cleanText(movie.title) || "Untitled Movie";
+
+  if (poster) {
+    const img = document.createElement("img");
+    img.src = poster;
+    img.alt = title + " poster";
+    img.loading = "lazy";
+
+    img.onerror = () => {
+      img.replaceWith(makePosterFallback(title));
+    };
+
+    card.appendChild(img);
+  } else {
+    card.appendChild(makePosterFallback(title));
+  }
+
+  const info = document.createElement("div");
+  info.className = "movie-info";
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const details = document.createElement("p");
+  details.textContent =
+    cleanText(movie.year) + " • " + cleanText(movie.category);
+
+  const badges = document.createElement("div");
+  badges.className = "badges";
+
+  if (cleanText(movie.language)) {
+    const language = document.createElement("span");
+    language.textContent = cleanText(movie.language);
+    badges.appendChild(language);
+  }
+
+  if (cleanText(movie.quality)) {
+    const quality = document.createElement("span");
+    quality.textContent = cleanText(movie.quality);
+    badges.appendChild(quality);
+  }
+
+  const button = document.createElement("button");
+  button.className = "details-btn";
+  button.type = "button";
+  button.textContent = "View Details";
+
+  button.addEventListener("click", () => {
+    const id = cleanText(movie.id);
+
+    if (!id) return;
+
+    window.location.href =
+      "movie.html?id=" + encodeURIComponent(id);
+  });
+
+  info.appendChild(heading);
+  info.appendChild(details);
+  info.appendChild(badges);
+  info.appendChild(button);
+
+  card.appendChild(info);
+
+  return card;
+}
+
+function showMovies(movies) {
+  movieGrid.innerHTML = "";
+
+  if (!movies.length) {
+    if (noResults) {
+      noResults.style.display = "block";
+      noResults.textContent = "No movies found. Try another search.";
+    }
+    return;
+  }
+
+  if (noResults) {
+    noResults.style.display = "none";
+  }
+
+  const fragment = document.createDocumentFragment();
+
+  movies.forEach(movie => {
+    fragment.appendChild(createMovieCard(movie));
+  });
+
+  movieGrid.appendChild(fragment);
+}
+
+function updateCategories(movies) {
+  if (!categoryFilter) return;
+
+  const selected = categoryFilter.value;
 
   const categories = [
     ...new Set(
       movies
-        .map(movie => movie.category)
-        .filter(category => category)
+        .map(movie => cleanText(movie.category))
+        .filter(Boolean)
     )
-  ];
+  ].sort();
 
-  categoryFilter.innerHTML =
-    '<option value="all">All Categories</option>';
+  categoryFilter.innerHTML = "";
 
-  categories.sort().forEach(category => {
+  const defaultOption = document.createElement("option");
+  defaultOption.value = "";
+  defaultOption.textContent = "All Categories";
+  categoryFilter.appendChild(defaultOption);
+
+  categories.forEach(category => {
     const option = document.createElement("option");
     option.value = category;
     option.textContent = category;
     categoryFilter.appendChild(option);
   });
 
-  if (categories.includes(selectedCategory)) {
-    categoryFilter.value = selectedCategory;
-  }
+  categoryFilter.value = categories.includes(selected)
+    ? selected
+    : "";
 }
 
-// ===== SEARCH + CATEGORY FILTER =====
 function filterMovies() {
-  const searchValue = searchInput.value.toLowerCase().trim();
-  const selectedCategory = categoryFilter.value;
+  const searchTerm = searchInput
+    ? searchInput.value.toLowerCase().trim()
+    : "";
 
-  const filtered = movies.filter(movie => {
-    const title = (movie.title || "").toLowerCase();
-    const matchesSearch = title.includes(searchValue);
+  const selectedCategory = categoryFilter
+    ? categoryFilter.value
+    : "";
 
+  const filtered = allMovies.filter(movie => {
+    const title = cleanText(movie.title).toLowerCase();
+    const category = cleanText(movie.category);
+
+    const matchesSearch = title.includes(searchTerm);
     const matchesCategory =
-      selectedCategory === "all" ||
-      movie.category === selectedCategory;
+      !selectedCategory || category === selectedCategory;
 
     return matchesSearch && matchesCategory;
   });
@@ -138,45 +217,47 @@ function filterMovies() {
   showMovies(filtered);
 }
 
-// ===== LOAD MOVIES =====
 async function loadMovies() {
-  const adminMovies = JSON.parse(
+  movieGrid.innerHTML = "";
+
+  const localMovies = JSON.parse(
     localStorage.getItem("moviebdMovies") || "[]"
   );
 
-  movies = [...adminMovies, ...demoMovies];
-  updateCategories();
-  filterMovies();
+  const movieMap = new Map();
+
+  [...demoMovies, ...localMovies].forEach(movie => {
+    const id = cleanText(movie.id);
+
+    if (id) movieMap.set(id, movie);
+  });
 
   try {
-    const { db } = await import("./firebase.js");
-
-    const { collection, getDocs } = await import(
-      "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js"
-    );
-
     const snapshot = await getDocs(collection(db, "movies"));
 
-    const onlineMovies = snapshot.docs.map(doc => ({
-      ...doc.data(),
-      id: doc.id
-    }));
-
-    movies = [...onlineMovies, ...adminMovies, ...demoMovies];
-
-    updateCategories();
-    filterMovies();
-
+    snapshot.forEach(doc => {
+      movieMap.set(doc.id, {
+        id: doc.id,
+        ...doc.data()
+      });
+    });
   } catch (error) {
-    console.log("Firebase error:", error.message);
+    console.error("Firebase movie loading error:", error);
   }
+
+  allMovies = Array.from(movieMap.values());
+
+  updateCategories(allMovies);
+  filterMovies();
 }
 
-// Search listener
-searchInput.addEventListener("input", filterMovies);
+if (searchInput) {
+  searchInput.addEventListener("input", filterMovies);
+}
 
-// Category listener
-categoryFilter.addEventListener("change", filterMovies);
+if (categoryFilter) {
+  categoryFilter.addEventListener("change", filterMovies);
+}
 
-// Start website
 loadMovies();
+
