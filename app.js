@@ -17,6 +17,7 @@ function cleanText(value) {
   return String(value ?? "").trim();
 }
 
+// Load old locally saved movies safely
 function getLocalMovies() {
   try {
     const saved = JSON.parse(
@@ -25,18 +26,29 @@ function getLocalMovies() {
 
     return Array.isArray(saved) ? saved : [];
   } catch (error) {
-    console.error("Local movie loading error:", error);
+    console.error("Local storage error:", error);
     return [];
   }
 }
 
+// Exclude only the old demo entries
+function isDemoMovie(movie) {
+  const id = cleanText(movie.id).toLowerCase();
+
+  return id.startsWith("demo-");
+}
+
+// Poster fallback
 function makePosterFallback(title) {
   const fallback = document.createElement("div");
+
   fallback.className = "poster-fallback";
-  fallback.textContent = cleanText(title) || "MOVIEHUB";
+  fallback.textContent = title || "MOVIEHUB";
+
   return fallback;
 }
 
+// Create movie card
 function createMovieCard(movie) {
   const card = document.createElement("article");
   card.className = "movie-card";
@@ -91,6 +103,7 @@ function createMovieCard(movie) {
   }
 
   const button = document.createElement("button");
+
   button.className = "details-btn";
   button.type = "button";
   button.textContent = "View Details";
@@ -117,12 +130,15 @@ function createMovieCard(movie) {
   return card;
 }
 
+// Display movies
 function showMovies(movies) {
+  if (!movieGrid) return;
+
   movieGrid.innerHTML = "";
 
   if (!movies.length) {
     if (noResults) {
-      noResults.style.display = "block";
+      noResults.hidden = false;
       noResults.textContent =
         "No movies available. Please check again later.";
     }
@@ -131,7 +147,7 @@ function showMovies(movies) {
   }
 
   if (noResults) {
-    noResults.style.display = "none";
+    noResults.hidden = true;
   }
 
   const fragment = document.createDocumentFragment();
@@ -143,6 +159,7 @@ function showMovies(movies) {
   movieGrid.appendChild(fragment);
 }
 
+// Create category options
 function updateCategories(movies) {
   if (!categoryFilter) return;
 
@@ -159,6 +176,7 @@ function updateCategories(movies) {
   categoryFilter.innerHTML = "";
 
   const defaultOption = document.createElement("option");
+
   defaultOption.value = "";
   defaultOption.textContent = "All Categories";
 
@@ -177,6 +195,7 @@ function updateCategories(movies) {
     categories.includes(selected) ? selected : "";
 }
 
+// Search and category filter
 function filterMovies() {
   const searchTerm = searchInput
     ? searchInput.value.toLowerCase().trim()
@@ -201,52 +220,74 @@ function filterMovies() {
   showMovies(filtered);
 }
 
+// Load movies from Local Storage and Firebase
 async function loadMovies() {
+  if (!movieGrid) {
+    console.error("Movie grid element not found.");
+    return;
+  }
+
   movieGrid.innerHTML = "";
 
   if (noResults) {
-    noResults.style.display = "none";
+    noResults.hidden = true;
   }
 
+  movieGrid.textContent = "Loading movies...";
+
   const movieMap = new Map();
+
+  // Load local movies first
   const localMovies = getLocalMovies();
 
   localMovies.forEach(movie => {
     const id = cleanText(movie.id);
 
-    if (id) {
-      movieMap.set(id, movie);
+    if (id && !isDemoMovie(movie)) {
+      movieMap.set(id, {
+        ...movie,
+        id
+      });
     }
   });
 
+  // Load Firebase movies
   try {
     const snapshot = await getDocs(
       collection(db, "movies")
     );
 
-    snapshot.forEach(doc => {
-      movieMap.set(doc.id, {
-        ...doc.data(),
-        id: doc.id
-      });
+    snapshot.forEach(document => {
+      const movie = {
+        ...document.data(),
+        id: document.id
+      };
+
+      if (!isDemoMovie(movie)) {
+        movieMap.set(document.id, movie);
+      }
     });
 
   } catch (error) {
-    console.error("Firebase movie loading error:", error);
+    console.error("Firebase loading error:", error);
   }
 
+  // Final movie list
   allMovies = Array.from(movieMap.values());
 
   updateCategories(allMovies);
   filterMovies();
 }
 
+// Search event
 if (searchInput) {
   searchInput.addEventListener("input", filterMovies);
 }
 
+// Category event
 if (categoryFilter) {
   categoryFilter.addEventListener("change", filterMovies);
 }
 
+// Start
 loadMovies();
