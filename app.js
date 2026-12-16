@@ -34,7 +34,6 @@ function makePosterFallback(title) {
   const fallback = document.createElement("div");
   fallback.className = "poster-fallback";
   fallback.textContent = cleanText(title) || "MOVIEHUB";
-
   return fallback;
 }
 
@@ -92,7 +91,6 @@ function createMovieCard(movie) {
   }
 
   const button = document.createElement("button");
-
   button.className = "details-btn";
   button.type = "button";
   button.textContent = "View Details";
@@ -211,7 +209,6 @@ async function loadMovies() {
   }
 
   const movieMap = new Map();
-
   const localMovies = getLocalMovies();
 
   localMovies.forEach(movie => {
