@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -17,22 +18,28 @@
     .back-btn {
       display: inline-block;
       margin-bottom: 22px;
-      color: #00c4d6;
+      color: #fff;
       text-decoration: none;
+      font-weight: bold;
+    }
+
+    .back-btn:hover {
+      color: #e50914;
     }
 
     .details-card {
       display: flex;
+      align-items: flex-start;
       gap: 30px;
       padding: 25px;
-      background: #1c2333;
-      border: 1px solid #30394d;
+      background: #151e2e;
+      border: 1px solid #29354a;
       border-radius: 15px;
     }
 
     #detailPoster {
       width: 280px;
-      max-width: 100%;
+      max-width: 40%;
       height: auto;
       object-fit: cover;
       border-radius: 12px;
@@ -40,15 +47,175 @@
 
     .details-info {
       flex: 1;
+      min-width: 0;
     }
 
     .details-info h1 {
-      margin-top: 5px;
+      color: #fff;
       font-size: 30px;
+      margin: 5px 0 15px;
     }
 
-    .details-info h3 {
+    #detailYear,
+    #detailDescription {
+      color: #aab3c2;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    #detailBadges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 15px 0;
+    }
+
+    #detailBadges span {
+      background: #176b47;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    #detailBadges span:last-child {
+      background: #254d88;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
       margin-top: 25px;
+    }
+
+    .watch-btn,
+    .download-btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      background: #e50914;
+      text-align: center;
+    }
+
+    .download-btn {
+      background: #176b47;
+    }
+
+    .watch-btn:hover {
+      background: #b80710;
+    }
+
+    .download-btn:hover {
+      background: #105437;
+    }
+
+    @media (max-width: 600px) {
+      .details-page {
+        padding: 14px;
+      }
+
+      .details-card {
+        flex-direction: row;
+        gap: 14px;
+        padding: 14px;
+      }
+
+      #detailPoster {
+        width: 38%;
+        max-width: 38%;
+      }
+
+      .details-info h1 {
+        font-size: 21px;
+      }
+
+      #detailYear,
+      #detailDescription {
+        font-size: 13px;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+        gap: 9px;
+        margin-top: 15px;
+      }
+
+      .watch-btn,
+      .download-btn {
+        padding: 11px 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">MOVIE<span>HUB</span></div>
+
+    <nav>
+      <a href="index.html">HOME</a>
+      <a href="index.html#movies">MOVIES</a>
+      <a href="index.html#about">ABOUT</a>
+    </nav>
+  </header>
+
+  <main class="details-page">
+
+    <a href="index.html" class="back-btn">← Back to Home</a>
+
+    <section class="details-card">
+
+      <img
+        id="detailPoster"
+        src="https://placehold.co/400x600/202d43/ffffff?text=MOVIEHUB"
+        alt="Movie Poster"
+      >
+
+      <div class="details-info">
+
+        <h1 id="detailTitle">Loading Movie...</h1>
+
+        <p id="detailYear"></p>
+
+        <div id="detailBadges"></div>
+
+        <h3>Movie Description</h3>
+
+        <p id="detailDescription">
+          Please wait while movie details are loading.
+        </p>
+
+        <div class="action-buttons">
+
+          <a
+            id="watchButton"
+            class="watch-btn"
+            href="#"
+          >
+            WATCH ONLINE
+          </a>
+
+          <a
+            id="downloadButton"
+            class="download-btn"
+            href="#"
+          >
+            DOWNLOAD
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
   </main>
 
   <footer>
