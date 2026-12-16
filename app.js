@@ -32,7 +32,6 @@ function getLocalMovies() {
 
 function makePosterFallback(title) {
   const fallback = document.createElement("div");
-
   fallback.className = "poster-fallback";
   fallback.textContent = cleanText(title) || "MOVIEHUB";
 
@@ -162,7 +161,6 @@ function updateCategories(movies) {
   categoryFilter.innerHTML = "";
 
   const defaultOption = document.createElement("option");
-
   defaultOption.value = "";
   defaultOption.textContent = "All Categories";
 
@@ -177,9 +175,8 @@ function updateCategories(movies) {
     categoryFilter.appendChild(option);
   });
 
-  categoryFilter.value = categories.includes(selected)
-    ? selected
-    : "";
+  categoryFilter.value =
+    categories.includes(selected) ? selected : "";
 }
 
 function filterMovies() {
@@ -215,7 +212,6 @@ async function loadMovies() {
 
   const movieMap = new Map();
 
-  // Load previously saved local movies
   const localMovies = getLocalMovies();
 
   localMovies.forEach(movie => {
@@ -226,9 +222,10 @@ async function loadMovies() {
     }
   });
 
-  // Load movies from Firebase
   try {
-    const snapshot = await getDocs(collection(db, "movies"));
+    const snapshot = await getDocs(
+      collection(db, "movies")
+    );
 
     snapshot.forEach(doc => {
       movieMap.set(doc.id, {
