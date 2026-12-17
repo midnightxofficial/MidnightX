@@ -1,91 +1,251 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b14">
-  <meta name="description" content="Explore the latest movies on MovieHub. Discover movie details, categories and official watch links.">
-  <title>MovieHub - Discover Your Favorite Movies</title>
+
+  <title>MovieHub - Discover Movies</title>
+
+  <meta name="description" content="Discover movies on MovieHub. Explore movie details, posters, categories, and available watch links.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#080d18">
+  <link rel="canonical" href="https://muhammodalikhan8-debug.github.io/Movielinkbd/">
+
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .home-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 85px 18px 75px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, #34365d 0%, transparent 65%),
+        linear-gradient(135deg, #111827, #080b14 80%);
+      border-bottom: 1px solid #29354a;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 7px 16px;
+      margin-bottom: 20px;
+      border: 1px solid #e5091466;
+      border-radius: 30px;
+      color: #ff5360;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .home-hero h1 {
+      color: white;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.2;
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    .home-hero h1 span {
+      color: #e50914;
+    }
+
+    .home-hero .hero-subtitle {
+      color: #aab3c2;
+      font-size: clamp(14px, 2vw, 18px);
+      margin-bottom: 32px;
+    }
+
+    .search-area {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 12px;
+      max-width: 720px;
+      margin: auto;
+    }
+
+    .search-area #searchInput {
+      flex: 1;
+      width: auto;
+      max-width: none;
+      min-width: 0;
+      padding: 16px 20px;
+      border: 1px solid #39465c;
+      border-radius: 10px;
+      background: #151e2e;
+      color: white;
+      font-size: 15px;
+    }
+
+    .search-area #categoryFilter {
+      width: 175px;
+      padding: 14px;
+      border: 1px solid #39465c;
+      border-radius: 10px;
+      background: #151e2e;
+      color: white;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-area #categoryFilter:focus {
+      border-color: #e50914;
+    }
+
+    .home-movies {
+      max-width: 1300px;
+      margin: auto;
+      padding: 48px 22px;
+    }
+
+    .movies-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .movies-heading h2 {
+      margin-bottom: 0;
+    }
+
+    .movies-heading p {
+      color: #aab3c2;
+      font-size: 13px;
+    }
+
+    #noResults {
+      color: #aab3c2;
+      text-align: center;
+      padding: 35px 10px;
+    }
+
+    @media (max-width: 600px) {
+      .home-hero {
+        padding: 60px 15px 48px;
+      }
+
+      .hero-tag {
+        font-size: 10px;
+        margin-bottom: 16px;
+      }
+
+      .home-hero h1 {
+        font-size: 30px;
+      }
+
+      .home-hero .hero-subtitle {
+        font-size: 14px;
+        margin-bottom: 25px;
+      }
+
+      .search-area {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .search-area #searchInput,
+      .search-area #categoryFilter {
+        width: 100%;
+        max-width: 100%;
+        min-height: 49px;
+      }
+
+      .home-movies {
+        padding: 32px 14px;
+      }
+
+      .movies-heading {
+        margin-bottom: 20px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <header class="site-header">
-    <a class="logo" href="index.html" aria-label="MovieHub Home">
-      MOVIE<span>HUB</span>
-    </a>
 
-    <nav class="main-nav">
-      <a class="active" href="index.html">HOME</a>
+  <header>
+    <div class="logo">MOVIE<span>HUB</span></div>
+
+    <nav>
+      <a href="#">HOME</a>
       <a href="#movies">MOVIES</a>
       <a href="#about">ABOUT</a>
     </nav>
   </header>
 
-  <main>
-    <section class="hero home-hero">
-      <div class="hero-glow"></div>
+  <section class="hero home-hero">
 
-      <div class="hero-content">
-        <span class="hero-tag">WELCOME TO MOVIEHUB</span>
+    <div class="hero-content">
 
-        <h1>
-          Discover Your
-          <span>Favorite Movies</span>
-        </h1>
-
-        <p class="hero-subtitle">
-          Explore movies, discover amazing stories and find your next favorite.
-        </p>
-
-        <div class="search-area">
-          <div class="search-box">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input
-              type="search"
-              id="searchInput"
-              placeholder="Search your favorite movie..."
-              aria-label="Search movies"
-            >
-          </div>
-
-          <select id="categoryFilter" aria-label="Filter by category">
-            <option value="">All Categories</option>
-          </select>
-        </div>
-
-        <a class="hero-link" href="#movies">
-          Explore Movies <span aria-hidden="true">↓</span>
-        </a>
-      </div>
-    </section>
-
-    <section id="movies" class="home-movies">
-      <div class="section-heading">
-        <div>
-          <span class="section-kicker">YOUR ENTERTAINMENT DESTINATION</span>
-          <h2>Latest Movies</h2>
-          <p>Explore our movie collection</p>
-        </div>
+      <div class="hero-tag">
+        WELCOME TO MOVIEHUB
       </div>
 
-      <div id="movieGrid" class="movie-grid"></div>
+      <h1>
+        Discover Your <span>Favorite</span> Movies
+      </h1>
 
-      <p id="noResults" hidden>
-        No movies available. Please check again later.
+      <p class="hero-subtitle">
+        Explore movies, discover new stories and enjoy entertainment.
       </p>
-    </section>
+
+      <div class="search-area">
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search your favorite movie..."
+          aria-label="Search movie name"
+        >
+
+        <select id="categoryFilter" aria-label="Filter movies by category">
+          <option value="all">All Categories</option>
+          <option value="Action">Action</option>
+          <option value="Comedy">Comedy</option>
+          <option value="Drama">Drama</option>
+          <option value="Romance">Romance</option>
+          <option value="Horror">Horror</option>
+          <option value="Thriller">Thriller</option>
+        </select>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <main id="movies" class="home-movies">
+
+    <div class="movies-heading">
+      <h2>Latest Movies</h2>
+      <p>Explore Our Movie Collection</p>
+    </div>
+
+    <div id="movieGrid" class="movie-grid"></div>
+
+    <p id="noResults" hidden>No Movies Found</p>
+
   </main>
 
-  <footer id="about" class="site-footer">
-    <a class="logo footer-logo" href="index.html">
-      MOVIE<span>HUB</span>
-    </a>
+  <footer id="about">
+    <h2>MOVIEHUB</h2>
     <p>Discover Movies. Enjoy Entertainment.</p>
-    <p class="copyright">© 2026 MovieHub. All rights reserved.</p>
+    <p>© 2026 MovieHub</p>
   </footer>
 
   <script type="module" src="app.js"></script>
+
 </body>
 </html>
