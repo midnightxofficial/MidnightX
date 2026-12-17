@@ -1,0 +1,7 @@
+
+User-agent: *
+Allow: /
+
+Disallow: /admin.html
+
+Sitemap: https://muhammodalikhan8-debug.github.io/Movielinkbd/sitemap.xml
