@@ -117,7 +117,7 @@ function createMovieCard(movie) {
     }
 
     window.location.href =
-      "movie.html?id=" + encodeURIComponent(id);
+      "movie.html?id=" + encodeURIComponent(id) + "&openAd=1";
   });
 
   info.appendChild(heading);
