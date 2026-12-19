@@ -8,73 +8,70 @@ import {
 
 const params = new URLSearchParams(window.location.search);
 const movieId = params.get("id");
+const openAd = params.get("openAd") === "1";
+
+const poster = document.getElementById("detailPoster");
+const title = document.getElementById("detailTitle");
+const year = document.getElementById("detailYear");
+const badges = document.getElementById("detailBadges");
+const description = document.getElementById("detailDescription");
 
 const watchButton = document.getElementById("watchButton");
 const downloadButton = document.getElementById("downloadButton");
 
-const demoMovies = [
-  {
-    id: "1",
-    title: "Avengers Endgame",
-    year: 2019,
-    language: "Hindi-English",
-    quality: "4K",
-    description: "Avengers Endgame is an action and superhero movie.",
-    poster: "https://placehold.co/400x600/26344d/ffffff?text=AVENGERS"
-  },
-  {
-    id: "2",
-    title: "Jawan",
-    year: 2023,
-    language: "Hindi",
-    quality: "1080p",
-    description: "Jawan is an action thriller movie.",
-    poster: "https://placehold.co/400x600/422a30/ffffff?text=JAWAN"
-  },
-  {
-    id: "3",
-    title: "3 Idiots",
-    year: 2009,
-    language: "Hindi",
-    quality: "720p",
-    description: "3 Idiots is a comedy drama movie.",
-    poster: "https://placehold.co/400x600/315044/ffffff?text=3+IDIOTS"
-  },
-  {
-    id: "4",
-    title: "Interstellar",
-    year: 2014,
-    language: "English",
-    quality: "4K",
-    description: "Interstellar is a science fiction movie.",
-    poster: "https://placehold.co/400x600/252d45/ffffff?text=INTERSTELLAR"
+const SMART_LINK =
+  "https://asiafilm.org/4/0cc745e7843fcc2f88f81c9bbf993a3d";
+
+const adKey = "movieAdOpened_" + movieId;
+
+function openSmartLinkOnce() {
+  if (!openAd || !movieId) return;
+
+  if (sessionStorage.getItem(adKey) === "1") {
+    sessionStorage.removeItem(adKey);
+
+    const cleanUrl =
+      "movie.html?id=" + encodeURIComponent(movieId);
+
+    window.history.replaceState(null, "", cleanUrl);
+    return;
   }
-];
+
+  sessionStorage.setItem(adKey, "1");
+
+  window.location.assign(SMART_LINK);
+}
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted && movieId) {
+    sessionStorage.removeItem(adKey);
+  }
+});
 
 function showMovie(movie) {
-  document.getElementById("detailPoster").src =
-    movie.poster || "https://placehold.co/400x600?text=No+Poster";
+  poster.src = movie.poster || movie.posterUrl || "";
+  poster.alt = movie.title || "Movie Poster";
 
-  document.getElementById("detailPoster").alt = movie.title || "Movie Poster";
+  title.textContent = movie.title || "Untitled Movie";
 
-  document.getElementById("detailTitle").textContent =
-    movie.title || "Untitled Movie";
+  year.textContent =
+    "Release Year: " +
+    (movie.year || movie.releaseDate || "Not available");
 
-  document.getElementById("detailYear").textContent =
-    "Release Year: " + (movie.year || "Not available");
-
-  document.getElementById("detailDescription").textContent =
+  description.textContent =
     movie.description || "Movie details coming soon.";
 
-  document.getElementById("detailBadges").innerHTML = "";
+  badges.innerHTML = "";
 
   const language = document.createElement("span");
-  language.textContent = movie.language || "Language unavailable";
+  language.textContent =
+    movie.language || "Language unavailable";
 
   const quality = document.createElement("span");
-  quality.textContent = movie.quality || "Quality unavailable";
+  quality.textContent =
+    movie.quality || "Quality unavailable";
 
-  document.getElementById("detailBadges").append(language, quality);
+  badges.append(language, quality);
 
   if (movie.watchLink) {
     watchButton.href = movie.watchLink;
@@ -98,10 +95,12 @@ function showMovie(movie) {
 }
 
 function showNotFound() {
-  document.getElementById("detailTitle").textContent = "Movie Not Found";
-  document.getElementById("detailYear").textContent = "";
-  document.getElementById("detailDescription").textContent =
-    "Please return to Homepage.";
+  title.textContent = "Movie Not Found";
+  year.textContent = "";
+  description.textContent = "Please return to Homepage.";
+
+  poster.src =
+    "https://placehold.co/400x600?text=Movie+Not+Found";
 
   watchButton.removeAttribute("href");
   downloadButton.removeAttribute("href");
@@ -119,6 +118,7 @@ async function loadMovie() {
 
     if (movieSnap.exists()) {
       showMovie(movieSnap.data());
+      openSmartLinkOnce();
       return;
     }
 
@@ -126,22 +126,35 @@ async function loadMovie() {
       localStorage.getItem("moviebdMovies") || "[]"
     );
 
-    const movie = [
-      ...localMovies,
-      ...demoMovies
-    ].find(item => String(item.id) === movieId);
+    const movie = localMovies.find(
+      item => String(item.id) === String(movieId)
+    );
 
     if (movie) {
       showMovie(movie);
+      openSmartLinkOnce();
     } else {
       showNotFound();
     }
 
   } catch (error) {
     console.error("Movie loading error:", error);
-    showNotFound();
+
+    const localMovies = JSON.parse(
+      localStorage.getItem("moviebdMovies") || "[]"
+    );
+
+    const movie = localMovies.find(
+      item => String(item.id) === String(movieId)
+    );
+
+    if (movie) {
+      showMovie(movie);
+      openSmartLinkOnce();
+    } else {
+      showNotFound();
+    }
   }
 }
 
 loadMovie();
-
