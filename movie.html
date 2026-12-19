@@ -18,137 +18,112 @@
     .back-btn {
       display: inline-block;
       margin-bottom: 22px;
-      color: #fff;
+      color: #00c4d6;
       text-decoration: none;
       font-weight: bold;
     }
 
-    .back-btn:hover {
-      color: #e50914;
-    }
-
     .details-card {
       display: flex;
+      flex-direction: row;
       align-items: flex-start;
-      gap: 30px;
-      padding: 25px;
+      gap: 25px;
+      padding: 22px;
       background: #151e2e;
       border: 1px solid #29354a;
       border-radius: 15px;
     }
 
     #detailPoster {
-      width: 280px;
-      max-width: 40%;
+      width: 32%;
+      max-width: 280px;
+      min-width: 110px;
       height: auto;
+      aspect-ratio: 2 / 3;
       object-fit: cover;
       border-radius: 12px;
+      flex-shrink: 0;
     }
 
     .details-info {
       flex: 1;
       min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .details-info h1 {
-      color: #fff;
-      font-size: 30px;
-      margin: 5px 0 15px;
-    }
-
-    #detailYear,
-    #detailDescription {
-      color: #aab3c2;
-      line-height: 1.8;
-      margin-bottom: 15px;
-    }
-
-    #detailBadges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 15px 0;
-    }
-
-    #detailBadges span {
-      background: #176b47;
+      margin-top: 5px;
+      margin-bottom: 12px;
+      font-size: clamp(17px, 3vw, 30px);
       color: white;
-      padding: 5px 10px;
-      border-radius: 5px;
-      font-size: 12px;
-      font-weight: bold;
     }
 
-    #detailBadges span:last-child {
-      background: #254d88;
+    .details-info h3 {
+      margin-top: 20px;
+      margin-bottom: 8px;
+      font-size: clamp(14px, 2vw, 19px);
+      color: white;
+    }
+
+    .details-info p {
+      font-size: clamp(12px, 1.5vw, 16px);
+      line-height: 1.7;
     }
 
     .action-buttons {
       display: flex;
-      gap: 12px;
       flex-wrap: wrap;
-      margin-top: 25px;
+      gap: 10px;
+      margin-top: 20px;
     }
 
-    .watch-btn,
-    .download-btn {
+    .action-buttons a {
       display: inline-block;
-      padding: 13px 22px;
-      border-radius: 8px;
+      padding: 11px 14px;
+      border-radius: 7px;
       text-decoration: none;
-      color: white;
       font-weight: bold;
-      background: #e50914;
+      font-size: 12px;
       text-align: center;
-    }
-
-    .download-btn {
-      background: #176b47;
-    }
-
-    .watch-btn:hover {
-      background: #b80710;
-    }
-
-    .download-btn:hover {
-      background: #105437;
     }
 
     @media (max-width: 600px) {
       .details-page {
-        padding: 14px;
+        padding: 10px;
+        margin: 20px auto;
       }
 
       .details-card {
-        flex-direction: row;
-        gap: 14px;
-        padding: 14px;
+        gap: 12px;
+        padding: 12px;
       }
 
       #detailPoster {
-        width: 38%;
-        max-width: 38%;
+        width: 36%;
+        min-width: 105px;
       }
 
       .details-info h1 {
-        font-size: 21px;
+        font-size: 17px;
       }
 
-      #detailYear,
-      #detailDescription {
+      .details-info h3 {
+        margin-top: 12px;
         font-size: 13px;
       }
 
-      .action-buttons {
-        flex-direction: column;
-        gap: 9px;
-        margin-top: 15px;
+      .details-info p {
+        font-size: 12px;
       }
 
-      .watch-btn,
-      .download-btn {
-        padding: 11px 8px;
-        font-size: 12px;
+      .action-buttons {
+        gap: 7px;
+        margin-top: 14px;
+      }
+
+      .action-buttons a {
+        padding: 9px 10px;
+        font-size: 10px;
       }
     }
   </style>
@@ -158,11 +133,9 @@
 
   <header>
     <div class="logo">MOVIE<span>HUB</span></div>
-
     <nav>
       <a href="index.html">HOME</a>
       <a href="index.html#movies">MOVIES</a>
-      <a href="index.html#about">ABOUT</a>
     </nav>
   </header>
 
@@ -170,52 +143,42 @@
 
     <a href="index.html" class="back-btn">← Back to Home</a>
 
-    <section class="details-card">
+    <div class="details-card">
 
       <img
         id="detailPoster"
-        src="https://placehold.co/400x600/202d43/ffffff?text=MOVIEHUB"
+        src="https://placehold.co/400x600/26344d/ffffff?text=Movie+Poster"
         alt="Movie Poster"
       >
 
       <div class="details-info">
 
-        <h1 id="detailTitle">Loading Movie...</h1>
+        <h1 id="detailTitle">Movie Name</h1>
 
-        <p id="detailYear"></p>
+        <p id="detailYear">Release Year</p>
 
-        <div id="detailBadges"></div>
+        <div id="detailBadges" class="badges"></div>
 
         <h3>Movie Description</h3>
 
         <p id="detailDescription">
-          Please wait while movie details are loading.
+          Movie description will appear here.
         </p>
 
         <div class="action-buttons">
 
-          <a
-            id="watchButton"
-            class="watch-btn"
-            href="#"
-          >
+          <a id="watchButton" href="#" class="watch-btn">
             WATCH ONLINE
           </a>
 
-          <a
-            id="downloadButton"
-            class="download-btn"
-            href="#"
-          >
+          <a id="downloadButton" href="#" class="download-btn">
             DOWNLOAD
           </a>
 
         </div>
 
       </div>
-
-    </section>
-
+    </div>
   </main>
 
   <footer>
