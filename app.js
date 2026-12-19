@@ -17,7 +17,6 @@ function cleanText(value) {
   return String(value ?? "").trim();
 }
 
-// Load old locally saved movies safely
 function getLocalMovies() {
   try {
     const saved = JSON.parse(
@@ -31,24 +30,18 @@ function getLocalMovies() {
   }
 }
 
-// Exclude only the old demo entries
 function isDemoMovie(movie) {
   const id = cleanText(movie.id).toLowerCase();
-
   return id.startsWith("demo-");
 }
 
-// Poster fallback
 function makePosterFallback(title) {
   const fallback = document.createElement("div");
-
   fallback.className = "poster-fallback";
   fallback.textContent = title || "MOVIEHUB";
-
   return fallback;
 }
 
-// Create movie card
 function createMovieCard(movie) {
   const card = document.createElement("article");
   card.className = "movie-card";
@@ -108,13 +101,10 @@ function createMovieCard(movie) {
   button.type = "button";
   button.textContent = "View Details";
 
+  // SMART LINK: OPEN BEFORE MOVIE DETAILS
   button.addEventListener("click", () => {
     const id = cleanText(movie.id);
-
-    if (!id) {
-      alert("Movie ID is missing.");
-      return;
-    }
+    if (!id) return;
 
     window.location.href =
       "movie.html?id=" + encodeURIComponent(id) + "&openAd=1";
@@ -130,7 +120,6 @@ function createMovieCard(movie) {
   return card;
 }
 
-// Display movies
 function showMovies(movies) {
   if (!movieGrid) return;
 
@@ -142,7 +131,6 @@ function showMovies(movies) {
       noResults.textContent =
         "No movies available. Please check again later.";
     }
-
     return;
   }
 
@@ -159,7 +147,6 @@ function showMovies(movies) {
   movieGrid.appendChild(fragment);
 }
 
-// Create category options
 function updateCategories(movies) {
   if (!categoryFilter) return;
 
@@ -176,7 +163,6 @@ function updateCategories(movies) {
   categoryFilter.innerHTML = "";
 
   const defaultOption = document.createElement("option");
-
   defaultOption.value = "";
   defaultOption.textContent = "All Categories";
 
@@ -184,10 +170,8 @@ function updateCategories(movies) {
 
   categories.forEach(category => {
     const option = document.createElement("option");
-
     option.value = category;
     option.textContent = category;
-
     categoryFilter.appendChild(option);
   });
 
@@ -195,7 +179,6 @@ function updateCategories(movies) {
     categories.includes(selected) ? selected : "";
 }
 
-// Search and category filter
 function filterMovies() {
   const searchTerm = searchInput
     ? searchInput.value.toLowerCase().trim()
@@ -220,7 +203,6 @@ function filterMovies() {
   showMovies(filtered);
 }
 
-// Load movies from Local Storage and Firebase
 async function loadMovies() {
   if (!movieGrid) {
     console.error("Movie grid element not found.");
@@ -237,7 +219,6 @@ async function loadMovies() {
 
   const movieMap = new Map();
 
-  // Load local movies first
   const localMovies = getLocalMovies();
 
   localMovies.forEach(movie => {
@@ -251,7 +232,6 @@ async function loadMovies() {
     }
   });
 
-  // Load Firebase movies
   try {
     const snapshot = await getDocs(
       collection(db, "movies")
@@ -272,22 +252,18 @@ async function loadMovies() {
     console.error("Firebase loading error:", error);
   }
 
-  // Final movie list
   allMovies = Array.from(movieMap.values());
 
   updateCategories(allMovies);
   filterMovies();
 }
 
-// Search event
 if (searchInput) {
   searchInput.addEventListener("input", filterMovies);
 }
 
-// Category event
 if (categoryFilter) {
   categoryFilter.addEventListener("change", filterMovies);
 }
 
-// Start
 loadMovies();
