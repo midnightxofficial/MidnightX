@@ -5,11 +5,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MovieHub - Discover Movies</title>
+
+  <title>MidnightX - Adult Entertainment</title>
+
+  <meta name="description" content="MidnightX - Explore our adult entertainment collection.">
+  <meta name="keywords" content="MidnightX, Adult Entertainment, Movies">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#080b14">
+
+  <meta property="og:title" content="MidnightX">
+  <meta property="og:description" content="Explore MidnightX Entertainment Collection.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://midnightxofficial.github.io/Movielinkbd/">
+
+  <link rel="canonical" href="https://midnightxofficial.github.io/Movielinkbd/">
   <link rel="stylesheet" href="style.css">
 
   <style>
-    /* HOMEPAGE HERO */
     .home-hero {
       position: relative;
       overflow: hidden;
@@ -95,7 +107,6 @@
       border-color: #e50914;
     }
 
-    /* MOVIE SECTION */
     .home-movies {
       max-width: 1300px;
       margin: auto;
@@ -126,7 +137,6 @@
       padding: 35px 10px;
     }
 
-    /* MOBILE */
     @media (max-width: 600px) {
       .home-hero {
         padding: 60px 15px 48px;
@@ -172,11 +182,11 @@
 <body>
 
   <header>
-    <div class="logo">MOVIE<span>HUB</span></div>
+    <div class="logo">MIDNIGHT<span>X</span></div>
 
     <nav>
       <a href="#">HOME</a>
-      <a href="#movies">MOVIES</a>
+      <a href="#movies">COLLECTION</a>
       <a href="#about">ABOUT</a>
     </nav>
   </header>
@@ -187,15 +197,15 @@
     <div class="hero-content">
 
       <div class="hero-tag">
-        WELCOME TO MOVIEHUB
+        WELCOME TO MIDNIGHTX
       </div>
 
       <h1>
-        Discover Your <span>Favorite</span> Movies
+        Explore <span>MidnightX</span> Entertainment
       </h1>
 
       <p class="hero-subtitle">
-        Explore movies, discover new stories and enjoy entertainment.
+        Discover our entertainment collection.
       </p>
 
       <div class="search-area">
@@ -203,11 +213,11 @@
         <input
           type="text"
           id="searchInput"
-          placeholder="Search your favorite movie..."
-          aria-label="Search movie name"
+          placeholder="Search your favorite title..."
+          aria-label="Search title"
         >
 
-        <select id="categoryFilter" aria-label="Filter movies by category">
+        <select id="categoryFilter" aria-label="Filter by category">
           <option value="all">All Categories</option>
           <option value="Action">Action</option>
           <option value="Comedy">Comedy</option>
@@ -227,21 +237,21 @@
   <main id="movies" class="home-movies">
 
     <div class="movies-heading">
-      <h2>Latest Movies</h2>
-      <p>Explore Our Movie Collection</p>
+      <h2>Latest Collection</h2>
+      <p>Explore Our Entertainment Collection</p>
     </div>
 
     <div id="movieGrid" class="movie-grid"></div>
 
-    <p id="noResults" hidden>No Movies Found</p>
+    <p id="noResults" hidden>No Results Found</p>
 
   </main>
 
   <!-- FOOTER -->
   <footer id="about">
-    <h2>MOVIEHUB</h2>
-    <p>Discover Movies. Enjoy Entertainment.</p>
-    <p>© 2026 MovieHub</p>
+    <h2>MIDNIGHTX</h2>
+    <p>Discover Entertainment. Enjoy Responsibly.</p>
+    <p>© 2026 MidnightX</p>
   </footer>
 
   <script type="module" src="app.js"></script>
