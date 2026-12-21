@@ -19,6 +19,7 @@ const description = document.getElementById("detailDescription");
 const watchButton = document.getElementById("watchButton");
 const downloadButton = document.getElementById("downloadButton");
 
+// আগের SmartLink — অপরিবর্তিত
 const SMART_LINK =
   "https://asiafilm.org/4/0cc745e7843fcc2f88f81c9bbf993a3d";
 
@@ -38,7 +39,6 @@ function openSmartLinkOnce() {
   }
 
   sessionStorage.setItem(adKey, "1");
-
   window.location.assign(SMART_LINK);
 }
 
@@ -47,6 +47,23 @@ window.addEventListener("pageshow", (event) => {
     sessionStorage.removeItem(adKey);
   }
 });
+
+function openOptionsPage(movie, type) {
+  sessionStorage.setItem(
+    "midnightx_watch_" + movieId,
+    movie.watchLink || ""
+  );
+
+  sessionStorage.setItem(
+    "midnightx_download_" + movieId,
+    movie.downloadLink || ""
+  );
+
+  window.location.href =
+    "options.html?id=" +
+    encodeURIComponent(movieId) +
+    "&type=" + type;
+}
 
 function showMovie(movie) {
   poster.src = movie.poster || movie.posterUrl || "";
@@ -73,25 +90,28 @@ function showMovie(movie) {
 
   badges.append(language, quality);
 
-  if (movie.watchLink) {
-    watchButton.href = movie.watchLink;
-    watchButton.target = "_blank";
-    watchButton.rel = "noopener noreferrer";
-    watchButton.textContent = "WATCH ONLINE";
-  } else {
-    watchButton.removeAttribute("href");
-    watchButton.textContent = "LINK NOT AVAILABLE";
-  }
+  watchButton.href =
+    "options.html?id=" +
+    encodeURIComponent(movieId) +
+    "&type=watch";
 
-  if (movie.downloadLink) {
-    downloadButton.href = movie.downloadLink;
-    downloadButton.target = "_blank";
-    downloadButton.rel = "noopener noreferrer";
-    downloadButton.textContent = "DOWNLOAD";
-  } else {
-    downloadButton.removeAttribute("href");
-    downloadButton.textContent = "LINK NOT AVAILABLE";
-  }
+  downloadButton.href =
+    "options.html?id=" +
+    encodeURIComponent(movieId) +
+    "&type=download";
+
+  watchButton.textContent = "WATCH ONLINE";
+  downloadButton.textContent = "DOWNLOAD";
+
+  watchButton.onclick = (event) => {
+    event.preventDefault();
+    openOptionsPage(movie, "watch");
+  };
+
+  downloadButton.onclick = (event) => {
+    event.preventDefault();
+    openOptionsPage(movie, "download");
+  };
 }
 
 function showNotFound() {
