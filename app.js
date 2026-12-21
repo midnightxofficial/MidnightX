@@ -13,6 +13,22 @@ const noResults = document.getElementById("noResults");
 
 let allMovies = [];
 
+const allowedCategories = [
+  "Indian",
+  "Bangladeshi",
+  "Pakistani",
+  "Nepali",
+  "Sri Lankan",
+  "TikToker",
+  "Influencer",
+  "Actress",
+  "Model",
+  "Pornstar",
+  "Celebrity",
+  "International",
+  "Newcomers"
+];
+
 function cleanText(value) {
   return String(value ?? "").trim();
 }
@@ -51,7 +67,6 @@ function createMovieCard(movie) {
 
   if (poster) {
     const img = document.createElement("img");
-
     img.src = poster;
     img.alt = title + " poster";
     img.loading = "lazy";
@@ -72,7 +87,6 @@ function createMovieCard(movie) {
   heading.textContent = title;
 
   const details = document.createElement("p");
-
   const year = cleanText(movie.year);
   const category = cleanText(movie.category);
 
@@ -152,14 +166,6 @@ function updateCategories(movies) {
 
   const selected = categoryFilter.value;
 
-  const categories = [
-    ...new Set(
-      movies
-        .map(movie => cleanText(movie.category))
-        .filter(Boolean)
-    )
-  ].sort();
-
   categoryFilter.innerHTML = "";
 
   const defaultOption = document.createElement("option");
@@ -168,7 +174,7 @@ function updateCategories(movies) {
 
   categoryFilter.appendChild(defaultOption);
 
-  categories.forEach(category => {
+  allowedCategories.forEach(category => {
     const option = document.createElement("option");
     option.value = category;
     option.textContent = category;
@@ -176,7 +182,7 @@ function updateCategories(movies) {
   });
 
   categoryFilter.value =
-    categories.includes(selected) ? selected : "";
+    allowedCategories.includes(selected) ? selected : "";
 }
 
 function filterMovies() {
