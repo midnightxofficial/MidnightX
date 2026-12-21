@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIDNIGHTX - Select Quality</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #080d18;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: #121c2d;
+      padding: 28px 22px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .logo {
+      color: #e50914;
+      font-size: 25px;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 25px;
+    }
+
+    .quality-btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      margin: 14px 0;
+      border: none;
+      border-radius: 8px;
+      background: #e50914;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .quality-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="logo">MIDNIGHTX</div>
+
+    <h2 id="pageTitle">Select Quality</h2>
+
+    <div id="qualityOptions">
+      <button class="quality-btn" id="highButton"></button>
+      <button class="quality-btn" id="lowButton"></button>
+    </div>
+  </div>
+
+  <script type="module" src="options.js"></script>
+
+</body>
+</html>
