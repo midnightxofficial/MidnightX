@@ -13,7 +13,7 @@ const noResults = document.getElementById("noResults");
 
 let allMovies = [];
 
-const allowedCategories = [
+const FIXED_CATEGORIES = [
   "Indian",
   "Bangladeshi",
   "Pakistani",
@@ -161,7 +161,8 @@ function showMovies(movies) {
   movieGrid.appendChild(fragment);
 }
 
-function updateCategories(movies) {
+// FIXED 13 CATEGORIES
+function updateCategories() {
   if (!categoryFilter) return;
 
   const selected = categoryFilter.value;
@@ -174,7 +175,7 @@ function updateCategories(movies) {
 
   categoryFilter.appendChild(defaultOption);
 
-  allowedCategories.forEach(category => {
+  FIXED_CATEGORIES.forEach(category => {
     const option = document.createElement("option");
     option.value = category;
     option.textContent = category;
@@ -182,7 +183,7 @@ function updateCategories(movies) {
   });
 
   categoryFilter.value =
-    allowedCategories.includes(selected) ? selected : "";
+    FIXED_CATEGORIES.includes(selected) ? selected : "";
 }
 
 function filterMovies() {
@@ -260,7 +261,7 @@ async function loadMovies() {
 
   allMovies = Array.from(movieMap.values());
 
-  updateCategories(allMovies);
+  updateCategories();
   filterMovies();
 }
 
