@@ -1,18 +1,16 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MovieHub Admin</title>
+  <title>MIDNIGHTX ADMIN</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header>
-  <div class="logo">MOVIE<span>HUB</span> ADMIN</div>
+  <div class="logo">MIDNIGHT<span>X</span> ADMIN</div>
   <nav>
     <a href="index.html">VIEW WEBSITE</a>
   </nav>
@@ -26,12 +24,10 @@
 
     <form id="loginForm">
       <label for="adminEmail">Admin Email</label>
-      <input type="email" id="adminEmail"
-        placeholder="Enter admin email" required>
+      <input type="email" id="adminEmail" required>
 
       <label for="adminPassword">Password</label>
-      <input type="password" id="adminPassword"
-        placeholder="Enter password" required>
+      <input type="password" id="adminPassword" required>
 
       <button type="submit">LOGIN</button>
     </form>
@@ -42,85 +38,104 @@
   <section id="dashboard" hidden>
 
     <h1>Admin Dashboard</h1>
-    <p>Manage your MovieHub website.</p>
+    <p>Manage your MIDNIGHTX website.</p>
 
     <button type="button" id="logoutBtn">LOGOUT</button>
 
     <div class="admin-card">
+      <h2>Real Website Statistics</h2>
+
+      <p>Real Website Traffic:
+        <strong id="siteTrafficValue">Loading...</strong>
+      </p>
+
+      <p>Total Real Movie Views:
+        <strong id="totalMovieViews">Loading...</strong>
+      </p>
+
+      <button type="button" id="refreshStatsBtn">
+        REFRESH STATISTICS
+      </button>
+
+      <p id="statsMessage"></p>
+    </div>
+
+    <div class="admin-card">
 
       <h2>Add New Movie</h2>
-      <p>Enter movie information below.</p>
 
       <form id="movieForm">
 
         <label for="movieTitle">Movie Name</label>
-        <input type="text" id="movieTitle"
-          placeholder="Example: Avengers Endgame" required>
+        <input type="text" id="movieTitle" required>
 
         <label for="movieYear">Release Year</label>
-        <input type="number" id="movieYear"
-          placeholder="Example: 2024" required>
+        <input type="number" id="movieYear" required>
 
         <label for="movieLanguage">Language</label>
-        <input type="text" id="movieLanguage"
-          placeholder="Example: Hindi, English" required>
+        <input type="text" id="movieLanguage" required>
 
         <label for="movieQuality">Quality</label>
-        <input type="text" id="movieQuality"
-          placeholder="Example: 1080p, 4K" required>
+        <input type="text" id="movieQuality" required>
 
         <label for="movieCategory">Category</label>
-        <input type="text" id="movieCategory"
-          placeholder="Example: Action, Comedy" required>
+        <select id="movieCategory" required>
+          <option value="">Select Category</option>
+          <option>Indian</option>
+          <option>Bangladeshi</option>
+          <option>Pakistani</option>
+          <option>Nepali</option>
+          <option>Sri Lankan</option>
+          <option>TikToker</option>
+          <option>Influencer</option>
+          <option>Actress</option>
+          <option>Model</option>
+          <option>Pornstar</option>
+          <option>Celebrity</option>
+          <option>International</option>
+          <option>Newcomers</option>
+        </select>
 
-        <label for="moviePosterFile">Choose Poster from Gallery</label>
-        <input type="file" id="moviePosterFile"
-          accept="image/*">
-
-        <small>Select a poster image from your phone.</small>
-
-        <label for="moviePoster">Or Poster Image URL</label>
+        <label for="moviePoster">Poster Image URL</label>
         <input type="url" id="moviePoster"
           placeholder="Paste poster image URL">
 
-        <small>Paste a direct image link if you don't select a file.</small>
-
         <div id="posterPreviewBox" hidden>
           <p>Poster Preview</p>
-          <img id="posterPreview"
-            alt="Poster Preview"
+          <img id="posterPreview" alt="Poster Preview"
             style="width:160px;max-height:230px;object-fit:cover;border-radius:10px;">
         </div>
 
         <label for="movieDescription">Movie Description</label>
-        <textarea id="movieDescription"
-          placeholder="Write a short movie description..."></textarea>
+        <textarea id="movieDescription"></textarea>
+
+        <label for="displayViews">Display Views</label>
+        <input type="text" id="displayViews"
+          placeholder="Example: 65K" required>
+
+        <label for="displayRecommendation">Display Recommendation</label>
+        <input type="text" id="displayRecommendation"
+          placeholder="Example: 89%" required>
 
         <label for="movieWatch">Watch Online Link</label>
-        <input type="url" id="movieWatch"
-          placeholder="Paste authorized watch link">
+        <input type="url" id="movieWatch">
 
         <label for="movieDownload">Download Link</label>
-        <input type="url" id="movieDownload"
-          placeholder="Paste authorized download link">
+        <input type="url" id="movieDownload">
 
         <button type="submit">ADD MOVIE</button>
 
       </form>
-
     </div>
 
     <div class="admin-card">
       <h2>Manage Movies</h2>
-      <p>Edit or delete your movies.</p>
-
       <div id="adminMovieList">
         <p>No movies added yet.</p>
       </div>
     </div>
 
   </section>
-
 </main>
 
 <script type="module" src="admin.js"></script>
