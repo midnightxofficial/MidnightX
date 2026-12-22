@@ -3,7 +3,10 @@ import { db } from "./firebase.js";
 
 import {
   collection,
-  getDocs
+  getDocs,
+  doc,
+  setDoc,
+  increment
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const movieGrid = document.getElementById("movieGrid");
@@ -29,32 +32,46 @@ const FIXED_CATEGORIES = [
   "Newcomers"
 ];
 
+// Count one website visit per browser session
+async function recordSiteVisit() {
+  const key = "midnightx_site_visit_counted";
+
+  try {
+    if (sessionStorage.getItem(key) === "1") return;
+
+    sessionStorage.setItem(key, "1");
+
+    await setDoc(
+      doc(db, "siteStats", "traffic"),
+      { views: increment(1) },
+      { merge: true }
+    );
+
+  } catch (error) {
+    sessionStorage.removeItem(key);
+    console.warn("Website counter error:", error);
+  }
+}
+
 function cleanText(value) {
   return String(value ?? "").trim();
 }
 
-function getLocalMovies() {
-  try {
-    const saved = JSON.parse(
-      localStorage.getItem("moviebdMovies") || "[]"
-    );
-
-    return Array.isArray(saved) ? saved : [];
-  } catch (error) {
-    console.error("Local storage error:", error);
-    return [];
-  }
+function isDemoMovie(movie) {
+  return cleanText(movie.id).toLowerCase().startsWith("demo-");
 }
 
-function isDemoMovie(movie) {
-  const id = cleanText(movie.id).toLowerCase();
-  return id.startsWith("demo-");
+function showMessage(message) {
+  if (noResults) {
+    noResults.hidden = false;
+    noResults.textContent = message;
+  }
 }
 
 function makePosterFallback(title) {
   const fallback = document.createElement("div");
   fallback.className = "poster-fallback";
-  fallback.textContent = title || "MOVIEHUB";
+  fallback.textContent = title || "MIDNIGHTX";
   return fallback;
 }
 
@@ -67,6 +84,7 @@ function createMovieCard(movie) {
 
   if (poster) {
     const img = document.createElement("img");
+
     img.src = poster;
     img.alt = title + " poster";
     img.loading = "lazy";
@@ -87,12 +105,11 @@ function createMovieCard(movie) {
   heading.textContent = title;
 
   const details = document.createElement("p");
-  const year = cleanText(movie.year);
-  const category = cleanText(movie.category);
 
-  details.textContent = [year, category]
-    .filter(Boolean)
-    .join(" • ");
+  details.textContent = [
+    cleanText(movie.year),
+    cleanText(movie.category)
+  ].filter(Boolean).join(" • ");
 
   const badges = document.createElement("div");
   badges.className = "badges";
@@ -109,24 +126,35 @@ function createMovieCard(movie) {
     badges.appendChild(quality);
   }
 
+  const stats = document.createElement("p");
+  stats.className = "movie-display-stats";
+
+  stats.textContent =
+    "Views: " + (movie.displayViews || "0") +
+    " | Recommendation: " +
+    (movie.displayRecommendation || "0%");
+
   const button = document.createElement("button");
 
   button.className = "details-btn";
   button.type = "button";
   button.textContent = "View Details";
 
-  // SMART LINK: OPEN BEFORE MOVIE DETAILS
   button.addEventListener("click", () => {
     const id = cleanText(movie.id);
+
     if (!id) return;
 
     window.location.href =
-      "movie.html?id=" + encodeURIComponent(id) + "&openAd=1";
+      "movie.html?id=" +
+      encodeURIComponent(id) +
+      "&openAd=1";
   });
 
   info.appendChild(heading);
   info.appendChild(details);
   info.appendChild(badges);
+  info.appendChild(stats);
   info.appendChild(button);
 
   card.appendChild(info);
@@ -135,16 +163,10 @@ function createMovieCard(movie) {
 }
 
 function showMovies(movies) {
-  if (!movieGrid) return;
-
   movieGrid.innerHTML = "";
 
   if (!movies.length) {
-    if (noResults) {
-      noResults.hidden = false;
-      noResults.textContent =
-        "No movies available. Please check again later.";
-    }
+    showMessage("No movies available. Please check again later.");
     return;
   }
 
@@ -161,7 +183,6 @@ function showMovies(movies) {
   movieGrid.appendChild(fragment);
 }
 
-// FIXED 13 CATEGORIES
 function updateCategories() {
   if (!categoryFilter) return;
 
@@ -170,6 +191,7 @@ function updateCategories() {
   categoryFilter.innerHTML = "";
 
   const defaultOption = document.createElement("option");
+
   defaultOption.value = "";
   defaultOption.textContent = "All Categories";
 
@@ -177,8 +199,10 @@ function updateCategories() {
 
   FIXED_CATEGORIES.forEach(category => {
     const option = document.createElement("option");
+
     option.value = category;
     option.textContent = category;
+
     categoryFilter.appendChild(option);
   });
 
@@ -216,47 +240,61 @@ async function loadMovies() {
     return;
   }
 
-  movieGrid.innerHTML = "";
+  movieGrid.innerHTML = "Loading movies...";
 
   if (noResults) {
     noResults.hidden = true;
   }
 
-  movieGrid.textContent = "Loading movies...";
-
   const movieMap = new Map();
 
-  const localMovies = getLocalMovies();
-
-  localMovies.forEach(movie => {
-    const id = cleanText(movie.id);
-
-    if (id && !isDemoMovie(movie)) {
-      movieMap.set(id, {
-        ...movie,
-        id
-      });
-    }
-  });
-
   try {
-    const snapshot = await getDocs(
-      collection(db, "movies")
+    const saved = JSON.parse(
+      localStorage.getItem("moviebdMovies") || "[]"
     );
 
-    snapshot.forEach(document => {
+    if (Array.isArray(saved)) {
+      saved.forEach(movie => {
+        const id = cleanText(movie.id);
+
+        if (id && !isDemoMovie(movie)) {
+          movieMap.set(id, { ...movie, id });
+        }
+      });
+    }
+  } catch (error) {
+    console.error("Local storage error:", error);
+  }
+
+  try {
+    const snapshot = await getDocs(collection(db, "movies"));
+
+    snapshot.forEach(item => {
       const movie = {
-        ...document.data(),
-        id: document.id
+        ...item.data(),
+        id: item.id
       };
 
       if (!isDemoMovie(movie)) {
-        movieMap.set(document.id, movie);
+        movieMap.set(item.id, movie);
       }
     });
 
   } catch (error) {
     console.error("Firebase loading error:", error);
+
+    allMovies = Array.from(movieMap.values());
+
+    updateCategories();
+    showMovies(allMovies);
+
+    if (!allMovies.length) {
+      showMessage(
+        "Firebase Error: " + (error.code || error.message)
+      );
+    }
+
+    return;
   }
 
   allMovies = Array.from(movieMap.values());
@@ -273,4 +311,7 @@ if (categoryFilter) {
   categoryFilter.addEventListener("change", filterMovies);
 }
 
+updateCategories();
+
+recordSiteVisit();
 loadMovies();
