@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,18 +8,7 @@
   <title>MidnightX - Movie Details</title>
 
   <meta name="description" content="MidnightX - Entertainment Details">
-  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#080d18">
-
-  <!-- Open Graph SEO -->
-  <meta property="og:title" content="MidnightX - Movie Details">
-  <meta property="og:description" content="Explore entertainment and discover content on MidnightX.">
-  <meta property="og:type" content="website">
-
-  <!-- Twitter SEO -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="MidnightX - Movie Details">
-  <meta name="twitter:description" content="Explore entertainment on MidnightX.">
 
   <link rel="stylesheet" href="style.css">
 
@@ -30,6 +18,7 @@
       margin: 35px auto;
       padding: 20px;
     }
+
     .back-btn {
       display: inline-block;
       margin-bottom: 22px;
@@ -48,6 +37,7 @@
       border: 1px solid #29354a;
       border-radius: 15px;
     }
+
     #detailPoster {
       width: 32%;
       max-width: 280px;
@@ -71,6 +61,7 @@
       font-size: clamp(17px, 3vw, 30px);
       color: white;
     }
+
     .details-info h3 {
       margin-top: 20px;
       margin-bottom: 8px;
@@ -83,12 +74,18 @@
       line-height: 1.7;
     }
 
+    #detailStats {
+      color: #00c4d6;
+      font-weight: bold;
+    }
+
     .action-buttons {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-top: 20px;
     }
+
     .action-buttons a {
       display: inline-block;
       padding: 11px 14px;
@@ -114,6 +111,7 @@
         width: 36%;
         min-width: 105px;
       }
+
       .details-info h1 {
         font-size: 17px;
       }
@@ -142,61 +140,68 @@
 
 <body>
 
-  <header>
-    <div class="logo">MIDNIGHT<span>X</span></div>
-    <nav>
-      <a href="index.html">HOME</a>
-      <a href="index.html#movies">COLLECTION</a>
-    </nav>
-  </header>
+<header>
+  <div class="logo">MIDNIGHT<span>X</span></div>
 
-  <main class="details-page">
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="index.html#movies">COLLECTION</a>
+  </nav>
+</header>
 
-    <a href="index.html" class="back-btn">← Back to Home</a>
+<main class="details-page">
 
-    <div class="details-card">
+  <a href="index.html" class="back-btn">← Back to Home</a>
 
-      <img
-        id="detailPoster"
-        src="https://placehold.co/400x600/26344d/ffffff?text=Movie+Poster"
-        alt="Movie Poster"
-      >
+  <div class="details-card">
 
-      <div class="details-info">
+    <img
+      id="detailPoster"
+      src="https://placehold.co/400x600/26344d/ffffff?text=Movie+Poster"
+      alt="Movie Poster"
+    >
 
-        <h1 id="detailTitle">Movie Name</h1>
-        <p id="detailYear">Release Year</p>
+    <div class="details-info">
 
-        <div id="detailBadges" class="badges"></div>
+      <h1 id="detailTitle">Movie Name</h1>
 
-        <h3>Movie Description</h3>
+      <p id="detailYear">Release Year</p>
 
-        <p id="detailDescription">
-          Movie description will appear here.
-        </p>
+      <div id="detailBadges" class="badges"></div>
 
-        <div class="action-buttons">
+      <p id="detailStats">
+        Views: 0 | Recommendation: 0%
+      </p>
 
-          <a id="watchButton" href="#" class="watch-btn">
-            WATCH ONLINE
-          </a>
+      <h3>Movie Description</h3>
 
-          <a id="downloadButton" href="#" class="download-btn">
-            DOWNLOAD
-          </a>
+      <p id="detailDescription">
+        Movie description will appear here.
+      </p>
 
-        </div>
+      <div class="action-buttons">
+
+        <a id="watchButton" href="#" class="watch-btn">
+          WATCH ONLINE
+        </a>
+
+        <a id="downloadButton" href="#" class="download-btn">
+          DOWNLOAD
+        </a>
 
       </div>
+
     </div>
-  </main>
+  </div>
 
-  <footer>
-    <h2>MIDNIGHTX</h2>
-    <p>© 2026 MidnightX</p>
-  </footer>
+</main>
 
-  <script type="module" src="movie.js"></script>
+<footer>
+  <h2>MIDNIGHTX</h2>
+  <p>© 2026 MidnightX</p>
+</footer>
+
+<script type="module" src="movie.js"></script>
 
 </body>
 </html>
