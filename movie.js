@@ -2,10 +2,7 @@
 import { db } from "./firebase.js";
 
 import {
-  doc,
-  getDoc,
-  setDoc,
-  increment
+  doc,getDoc,setDoc,increment
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const params = new URLSearchParams(window.location.search);
@@ -14,42 +11,38 @@ const openAd = params.get("openAd") === "1";
 
 const poster = document.getElementById("detailPoster");
 const title = document.getElementById("detailTitle");
-const year = document.getElementById("detailYear");
-const badges = document.getElementById("detailBadges");
 const description = document.getElementById("detailDescription");
 const detailStats = document.getElementById("detailStats");
-
 const watchButton = document.getElementById("watchButton");
 const downloadButton = document.getElementById("downloadButton");
 
-// আগের Details SmartLink — অপরিবর্তিত
 const SMART_LINK =
   "https://asiafilm.org/4/0cc745e7843fcc2f88f81c9bbf993a3d";
 
+// DETAILS PAGE NATIVE BANNER
+const DETAILS_AD_SCRIPT =
+  "https://brijmohan.org/21/024945f71780f47375e75408d5ae1e88";
+
+const DETAILS_AD_CONTAINER =
+  "container-024945f71780f47375e75408d5ae1e88";
+
 const adKey = "movieAdOpened_" + movieId;
 
-// Website Traffic Counter
 async function recordSiteVisit() {
   const key = "midnightx_site_visit_counted";
 
   try {
     if (sessionStorage.getItem(key) === "1") return;
+    sessionStorage.setItem(key,"1");
 
-    sessionStorage.setItem(key, "1");
-
-    await setDoc(
-      doc(db, "siteStats", "traffic"),
-      { views: increment(1) },
-      { merge: true }
-    );
-
-  } catch (error) {
+    await setDoc(doc(db,"siteStats","traffic"),
+      {views:increment(1)},{merge:true});
+  } catch(error) {
     sessionStorage.removeItem(key);
-    console.warn("Website counter error:", error);
+    console.warn("Website counter error:",error);
   }
 }
 
-// Real Movie Views Counter
 async function recordMovieView(id) {
   if (!id) return;
 
@@ -57,18 +50,13 @@ async function recordMovieView(id) {
 
   try {
     if (sessionStorage.getItem(key) === "1") return;
+    sessionStorage.setItem(key,"1");
 
-    sessionStorage.setItem(key, "1");
-
-    await setDoc(
-      doc(db, "movieStats", id),
-      { views: increment(1) },
-      { merge: true }
-    );
-
-  } catch (error) {
+    await setDoc(doc(db,"movieStats",id),
+      {views:increment(1)},{merge:true});
+  } catch(error) {
     sessionStorage.removeItem(key);
-    console.warn("Movie counter error:", error);
+    console.warn("Movie counter error:",error);
   }
 }
 
@@ -77,103 +65,88 @@ function openSmartLinkOnce() {
 
   if (sessionStorage.getItem(adKey) === "1") {
     sessionStorage.removeItem(adKey);
-
-    const cleanUrl =
-      "movie.html?id=" + encodeURIComponent(movieId);
-
-    window.history.replaceState(null, "", cleanUrl);
+    window.history.replaceState(null,"",
+      "movie.html?id=" + encodeURIComponent(movieId));
     return;
   }
 
-  sessionStorage.setItem(adKey, "1");
+  sessionStorage.setItem(adKey,"1");
   window.location.assign(SMART_LINK);
 }
 
-window.addEventListener("pageshow", (event) => {
-  if (event.persisted && movieId) {
-    sessionStorage.removeItem(adKey);
-  }
+window.addEventListener("pageshow",event => {
+  if (event.persisted && movieId) sessionStorage.removeItem(adKey);
 });
 
-function openOptionsPage(movie, type) {
-  sessionStorage.setItem(
-    "midnightx_watch_" + movieId,
-    movie.watchLink || ""
-  );
-
-  sessionStorage.setItem(
-    "midnightx_download_" + movieId,
-    movie.downloadLink || ""
-  );
+function openOptionsPage(movie,type) {
+  sessionStorage.setItem("midnightx_watch_" + movieId,movie.watchLink || "");
+  sessionStorage.setItem("midnightx_download_" + movieId,movie.downloadLink || "");
 
   window.location.href =
-    "options.html?id=" +
-    encodeURIComponent(movieId) +
-    "&type=" + type;
+    "options.html?id=" + encodeURIComponent(movieId) + "&type=" + type;
+}
+
+// DETAILS PAGE AD
+function addDetailsNativeAd() {
+  if (document.getElementById(DETAILS_AD_CONTAINER)) return;
+
+  const adSection = document.createElement("section");
+  adSection.className = "details-native-ad";
+
+  const adContainer = document.createElement("div");
+  adContainer.id = DETAILS_AD_CONTAINER;
+
+  adSection.appendChild(adContainer);
+
+  const buttonParent = watchButton.parentElement;
+
+  if (buttonParent) {
+    buttonParent.insertAdjacentElement("afterend",adSection);
+  } else {
+    description.parentElement.insertBefore(adSection,description);
+  }
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.setAttribute("fetchpriority","high");
+  script.setAttribute("data-cfasync","false");
+  script.src = DETAILS_AD_SCRIPT;
+
+  adContainer.appendChild(script);
 }
 
 function showMovie(movie) {
   poster.src = movie.poster || movie.posterUrl || "";
-  poster.alt = movie.title || "Movie Poster";
+  poster.alt = movie.title || "Video Thumbnail";
 
-  title.textContent = movie.title || "Untitled Movie";
-
-  year.textContent =
-    "Release Year: " +
-    (movie.year || movie.releaseDate || "Not available");
-
-  description.textContent =
-    movie.description || "Movie details coming soon.";
+  title.textContent = movie.title || "Untitled Video";
+  description.textContent = movie.description || "Video details coming soon.";
 
   detailStats.textContent =
     "Views: " + (movie.displayViews || "0") +
-    " | Recommendation: " +
-    (movie.displayRecommendation || "0%");
+    " | Recommendation: " + (movie.displayRecommendation || "0%");
 
-  badges.innerHTML = "";
+  watchButton.href = "options.html?id=" + encodeURIComponent(movieId) + "&type=watch";
+  downloadButton.href = "options.html?id=" + encodeURIComponent(movieId) + "&type=download";
 
-  const language = document.createElement("span");
-  language.textContent =
-    movie.language || "Language unavailable";
-
-  const quality = document.createElement("span");
-  quality.textContent =
-    movie.quality || "Quality unavailable";
-
-  badges.append(language, quality);
-
-  watchButton.href =
-    "options.html?id=" +
-    encodeURIComponent(movieId) +
-    "&type=watch";
-
-  downloadButton.href =
-    "options.html?id=" +
-    encodeURIComponent(movieId) +
-    "&type=download";
-
-  watchButton.textContent = "WATCH ONLINE";
-  downloadButton.textContent = "DOWNLOAD";
-
-  watchButton.onclick = (event) => {
+  watchButton.onclick = event => {
     event.preventDefault();
-    openOptionsPage(movie, "watch");
+    openOptionsPage(movie,"watch");
   };
 
-  downloadButton.onclick = (event) => {
+  downloadButton.onclick = event => {
     event.preventDefault();
-    openOptionsPage(movie, "download");
+    openOptionsPage(movie,"download");
   };
+
+  addDetailsNativeAd();
 }
 
 function showNotFound() {
-  title.textContent = "Movie Not Found";
-  year.textContent = "";
+  title.textContent = "Video Not Found";
   description.textContent = "Please return to Homepage.";
-
-  poster.src =
-    "https://placehold.co/400x600?text=Movie+Not+Found";
-
+  detailStats.textContent = "";
+  poster.src = "https://placehold.co/1280x720?text=Video+Not+Found";
   watchButton.removeAttribute("href");
   downloadButton.removeAttribute("href");
 }
@@ -185,12 +158,10 @@ async function loadMovie() {
   }
 
   try {
-    const movieRef = doc(db, "movies", movieId);
-    const movieSnap = await getDoc(movieRef);
+    const movieSnap = await getDoc(doc(db,"movies",movieId));
 
     if (movieSnap.exists()) {
       const movie = movieSnap.data();
-
       showMovie(movie);
 
       await Promise.all([
@@ -202,50 +173,31 @@ async function loadMovie() {
       return;
     }
 
-    const localMovies = JSON.parse(
-      localStorage.getItem("moviebdMovies") || "[]"
-    );
-
-    const movie = localMovies.find(
-      item => String(item.id) === String(movieId)
-    );
+    const localMovies = JSON.parse(localStorage.getItem("moviebdMovies") || "[]");
+    const movie = localMovies.find(item => String(item.id) === String(movieId));
 
     if (movie) {
       showMovie(movie);
-
-      await Promise.all([
-        recordSiteVisit(),
-        recordMovieView(movieId)
-      ]);
-
+      await Promise.all([recordSiteVisit(),recordMovieView(movieId)]);
       openSmartLinkOnce();
-
     } else {
       showNotFound();
     }
+  } catch(error) {
+    console.error("Movie loading error:",error);
 
-  } catch (error) {
-    console.error("Movie loading error:", error);
+    try {
+      const localMovies = JSON.parse(localStorage.getItem("moviebdMovies") || "[]");
+      const movie = localMovies.find(item => String(item.id) === String(movieId));
 
-    const localMovies = JSON.parse(
-      localStorage.getItem("moviebdMovies") || "[]"
-    );
-
-    const movie = localMovies.find(
-      item => String(item.id) === String(movieId)
-    );
-
-    if (movie) {
-      showMovie(movie);
-
-      await Promise.all([
-        recordSiteVisit(),
-        recordMovieView(movieId)
-      ]);
-
-      openSmartLinkOnce();
-
-    } else {
+      if (movie) {
+        showMovie(movie);
+        await Promise.all([recordSiteVisit(),recordMovieView(movieId)]);
+        openSmartLinkOnce();
+      } else {
+        showNotFound();
+      }
+    } catch(localError) {
       showNotFound();
     }
   }
