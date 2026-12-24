@@ -1,265 +1,104 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>MidnightX - Adult Entertainment</title>
-
-  <meta name="description" content="MidnightX - Explore our adult entertainment collection.">
-  <meta name="keywords" content="MidnightX, Adult Entertainment, Movies">
-  <meta name="robots" content="index, follow">
+  <meta name="description" content="Explore MidnightX Entertainment.">
+  <meta name="keywords" content="MidnightX, Entertainment, Videos">
   <meta name="theme-color" content="#080b14">
-  <meta property="og:title" content="MidnightX">
-  <meta property="og:description" content="Explore MidnightX Entertainment Collection.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://midnightxofficial.github.io/Movielinkbd/">
-
-  <link rel="canonical" href="https://midnightxofficial.github.io/Movielinkbd/">
   <link rel="stylesheet" href="style.css">
-
   <style>
     .home-hero {
-      position: relative;
-      overflow: hidden;
-      padding: 85px 18px 75px;
-      text-align: center;
-      background:
-        radial-gradient(ellipse at 50% 0%, #34365d 0%, transparent 65%),
-        linear-gradient(135deg, #111827, #080b14 80%);
-      border-bottom: 1px solid #29354a;
+      min-height:240px;padding:45px 18px;display:flex;
+      align-items:center;justify-content:center;text-align:center;
+      background:linear-gradient(135deg,#111827,#080b14);
     }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 850px;
-      margin: auto;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      padding: 7px 16px;
-      margin-bottom: 20px;
-      border: 1px solid #e5091466;
-      border-radius: 30px;
-      color: #ff5360;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    .home-hero h1 {
-      color: white;
-      font-size: clamp(30px, 5vw, 52px);
-      line-height: 1.2;
-      font-weight: 900;
-      margin-bottom: 15px;
-    }
-
-    .home-hero h1 span {
-      color: #e50914;
-    }
-
-    .home-hero .hero-subtitle {
-      color: #aab3c2;
-      font-size: clamp(14px, 2vw, 18px);
-      margin-bottom: 32px;
-    }
-
-    .search-area {
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
-      gap: 12px;
-      max-width: 720px;
-      margin: auto;
-    }
-
-    .search-area #searchInput {
-      flex: 1;
-      width: auto;
-      max-width: none;
-      min-width: 0;
-      padding: 16px 20px;
-      border: 1px solid #39465c;
-      border-radius: 10px;
-      background: #151e2e;
-      color: white;
-      font-size: 15px;
-    }
-
-    .search-area #categoryFilter {
-      width: 175px;
-      padding: 14px;
-      border: 1px solid #39465c;
-      border-radius: 10px;
-      background: #151e2e;
-      color: white;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .search-area #categoryFilter:focus {
-      border-color: #e50914;
-    }
-
-    .home-movies {
-      max-width: 1300px;
-      margin: auto;
-      padding: 48px 22px;
-    }
-
-    .movies-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .movies-heading h2 {
-      margin-bottom: 0;
-    }
-
-    .movies-heading p {
-      color: #aab3c2;
-      font-size: 13px;
-    }
-
-    #noResults {
-      color: #aab3c2;
-      text-align: center;
-      padding: 35px 10px;
-    }
-
-    @media (max-width: 600px) {
-      .home-hero {
-        padding: 60px 15px 48px;
-      }
-
-      .hero-tag {
-        font-size: 10px;
-        margin-bottom: 16px;
-      }
-
-      .home-hero h1 {
-        font-size: 30px;
-      }
-
-      .home-hero .hero-subtitle {
-        font-size: 14px;
-        margin-bottom: 25px;
-      }
-
-      .search-area {
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      .search-area #searchInput,
-      .search-area #categoryFilter {
-        width: 100%;
-        max-width: 100%;
-        min-height: 49px;
-      }
-
-      .home-movies {
-        padding: 32px 14px;
-      }
-
-      .movies-heading {
-        margin-bottom: 20px;
-      }
-    }
+    .hero-content{max-width:750px}
+    .hero-tag{display:inline-block;color:#ff3545;font-size:12px;
+      font-weight:bold;letter-spacing:3px;margin-bottom:12px}
+    .home-hero h1{color:#fff;font-size:clamp(25px,5vw,42px);margin-bottom:12px}
+    .home-hero p{color:#aab3c2;line-height:1.6}
+    .search-area{width:min(850px,calc(100% - 30px));margin:25px auto;
+      display:flex;flex-direction:column;gap:12px}
+    .search-area input,.search-area select{width:100%;min-height:46px;
+      padding:12px 15px;color:#fff;background:#151e2e;
+      border:1px solid #29354a;border-radius:8px;outline:none}
+    .search-area input:focus,.search-area select:focus{border-color:#e50914}
+    .search-area select option{background:#151e2e;color:#fff}
   </style>
 </head>
-
 <body>
 
-  <header>
-    <div class="logo">MIDNIGHT<span>X</span></div>
+<header>
+  <div class="logo">MIDNIGHT<span>X</span></div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="#movies">COLLECTION</a>
+    <a href="#about">ABOUT</a>
+  </nav>
+</header>
 
-    <nav>
-      <a href="#">HOME</a>
-      <a href="#movies">COLLECTION</a>
-      <a href="#about">ABOUT</a>
-    </nav>
-  </header>
+<section class="home-hero">
+  <div class="hero-content">
+    <span class="hero-tag">WELCOME TO MIDNIGHTX</span>
+    <h1>Explore MidnightX Entertainment</h1>
+    <p>Discover and explore our latest entertainment collection.</p>
+  </div>
+</section>
 
-  <!-- HERO SECTION -->
-  <section class="hero home-hero">
+<section class="search-area">
+  <input type="search" id="searchInput"
+    placeholder="Search videos..." autocomplete="off">
+  <select id="categoryFilter">
+    <option value="">All Categories</option>
+    <option value="Indian">Indian</option>
+    <option value="Bangladeshi">Bangladeshi</option>
+    <option value="Pakistani">Pakistani</option>
+    <option value="Nepali">Nepali</option>
+    <option value="Sri Lankan">Sri Lankan</option>
+    <option value="TikToker">TikToker</option>
+    <option value="Influencer">Influencer</option>
+    <option value="Actress">Actress</option>
+    <option value="Model">Model</option>
+    <option value="Pornstar">Pornstar</option>
+    <option value="Celebrity">Celebrity</option>
+    <option value="International">International</option>
+    <option value="Newcomers">Newcomers</option>
+  </select>
+</section>
 
-    <div class="hero-content">
+<main id="movies" class="home-movies">
+  <div class="section-heading">
+    <h2>Latest Videos</h2>
+    <p>Explore Our Collection</p>
+  </div>
 
-      <div class="hero-tag">
-        WELCOME TO MIDNIGHTX
-      </div>
+  <div id="movieGrid" class="movie-grid"></div>
+  <div id="pagination" class="pagination"></div>
 
-      <h1>
-        Explore <span>MidnightX</span> Entertainment
-      </h1>
+  <p id="noResults" hidden>
+    No videos available. Please check again later.
+  </p>
+</main>
 
-      <p class="hero-subtitle">
-        Discover our entertainment collection.
-      </p>
+<section id="about" class="about-section">
+  <h2>About MidnightX</h2>
+  <p>Welcome to MidnightX. Explore our entertainment collection.</p>
+</section>
 
-      <div class="search-area">
-        <input
-          type="text"
-          id="searchInput"
-          placeholder="Search your favorite title..."
-          aria-label="Search title"
-        >
+<footer>
+  <h2>MIDNIGHTX</h2>
+  <p>© 2026 MidnightX. All Rights Reserved.</p>
+</footer>
 
-        <select id="categoryFilter" aria-label="Filter by category">
-          <option value="">All Categories</option>
-          <option value="Indian">Indian</option>
-          <option value="Bangladeshi">Bangladeshi</option>
-          <option value="Pakistani">Pakistani</option>
-          <option value="Nepali">Nepali</option>
-          <option value="Sri Lankan">Sri Lankan</option>
-          <option value="TikToker">TikToker</option>
-          <option value="Influencer">Influencer</option>
-          <option value="Actress">Actress</option>
-          <option value="Model">Model</option>
-          <option value="Pornstar">Pornstar</option>
-          <option value="Celebrity">Celebrity</option>
-          <option value="International">International</option>
-          <option value="Newcomers">Newcomers</option>
-        </select>
+<script data-cfasync="false"
+  src="https://carwheelcn.com/14/31b44899b5cf1eb26925e16c4b1d12fc"></script>
 
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- MOVIE SECTION -->
-  <main id="movies" class="home-movies">
-
-    <div class="movies-heading">
-      <h2>Latest Collection</h2>
-      <p>Explore Our Entertainment Collection</p>
-    </div>
-
-    <div id="movieGrid" class="movie-grid"></div>
-
-    <p id="noResults" hidden>No Results Found</p>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer id="about">
-    <h2>MIDNIGHTX</h2>
-    <p>Discover Entertainment. Enjoy Responsibly.</p>
-    <p>© 2026 MidnightX</p>
-  </footer>
-
-  <script type="module" src="app.js"></script>
+<script type="module">
+  import("./app.js").catch(error => console.error("App loading error:",error));
+</script>
 
 </body>
 </html>
